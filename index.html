@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>JD Analyser – Potential Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2e4a;
+  --navy-dark: #111e30;
+  --navy-mid: #243d60;
+  --gold: #c9a800;
+  --gold-light: #fef9e7;
+  --gold-mid: #e8d060;
+  --white: #ffffff;
+  --gray: #f4f7fb;
+  --border: #e2e8f0;
+  --text: #1a2e4a;
+  --muted: #6b7a8d;
+  --green: #1a7a4a;
+  --green-light: #e8f4ee;
+  --red: #9a1a1a;
+  --red-light: #faeaea;
+  --amber: #8a6a00;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--gray);
+  min-height: 100vh;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.topbar {
+  background: var(--navy-dark);
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-logo img {
+  height: 32px;
+  width: auto;
+  border-radius: 3px;
+}
+
+.topbar-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.2px;
+}
+
+.topbar-name span { color: var(--gold); }
+
+.lang-toggle {
+  display: flex;
+  background: rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.lang-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  color: rgba(255,255,255,0.5);
+  background: transparent;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.lang-btn.active {
+  background: var(--gold);
+  color: var(--navy-dark);
+}
+
+.wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+.hero {
+  text-align: center;
+  padding: 32px 16px 28px;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.hero-sub {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.input-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(26,46,74,0.06);
+}
+
+.input-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+  letter-spacing: 0.3px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 180px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  resize: vertical;
+  outline: none;
+  background: var(--gray);
+  line-height: 1.65;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+textarea:focus { border-color: var(--navy); background: #fff; }
+textarea::placeholder { color: #b0bbc8; }
+
+.gdpr-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--gray);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.gdpr-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--navy);
+  cursor: pointer;
+}
+
+.gdpr-text {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.gdpr-text a { color: var(--navy); text-decoration: underline; }
+
+.analyse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: var(--navy);
+  color: #fff;
+  padding: 15px 24px;
+  border-radius: 10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: background 0.2s, transform 0.1s, opacity 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.analyse-btn:hover:not(:disabled) { background: var(--navy-mid); }
+.analyse-btn:active:not(:disabled) { transform: scale(0.99); }
+.analyse-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-arrow { font-size: 16px; transition: transform 0.2s; }
+.analyse-btn:hover:not(:disabled) .btn-arrow { transform: translateX(3px); }
+
+.error-msg {
+  display: none;
+  margin-top: 10px;
+  background: var(--red-light);
+  border: 1px solid #d46060;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--red);
+}
+.error-msg.show { display: block; }
+
+.loader { display: none; text-align: center; padding: 48px 20px; }
+.loader.show { display: block; }
+.loader-ring {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border);
+  border-top-color: var(--navy);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-text { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+.score-card {
+  display: none;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 32px 24px;
+  margin-bottom: 16px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(26,46,74,0.06);
+  animation: fadeUp 0.4s ease;
+}
+.score-card.show { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.score-ring-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+}
+
+.score-ring-svg { width: 120px; height: 120px; transform: rotate(-90deg); }
+.score-ring-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+.score-ring-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 314;
+  stroke-dashoffset: 314;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s;
+}
+
+.score-number {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Syne', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.score-pct { font-size: 14px; font-weight: 600; }
+.score-label-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.score-explanation {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 340px;
+  margin: 0 auto 24px;
+}
+
+.reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--navy-dark);
+  padding: 13px 28px;
+  border-radius: 10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.3px;
+}
+.reveal-btn:hover { background: var(--gold-mid); }
+.reveal-btn:active { transform: scale(0.98); }
+
+.full-analysis { display: none; animation: fadeUp 0.4s ease; }
+.full-analysis.show { display: block; }
+
+.analysis-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 22px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 12px rgba(26,46,74,0.06);
+}
+
+.card-header {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.req-section { margin-bottom: 14px; }
+.req-section:last-child { margin-bottom: 0; }
+
+.req-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.req-title.must { color: var(--green); }
+.req-title.nice { color: var(--amber); }
+
+.req-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--gray);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #2a3a4a;
+}
+.req-item:last-child { border-bottom: none; }
+
+.req-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.req-dot.must { background: var(--green); }
+.req-dot.nice { background: var(--gold); }
+
+.difficulty-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 30px;
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.difficulty-badge.easy     { background: var(--green-light); color: var(--green); }
+.difficulty-badge.medium   { background: #fff8e1; color: #b8860b; }
+.difficulty-badge.hard     { background: #fdf0e0; color: #c4600a; }
+.difficulty-badge.very-hard{ background: var(--red-light); color: var(--red); }
+
+.difficulty-text { font-size: 13px; color: #3a4a5a; line-height: 1.7; }
+
+.improvement-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gray);
+  font-size: 13px;
+  line-height: 1.55;
+  color: #2a3a4a;
+}
+.improvement-item:last-child { border-bottom: none; }
+
+.improvement-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.cta-card {
+  background: var(--navy-dark);
+  border-radius: 16px;
+  padding: 28px 24px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(26,46,74,0.2);
+}
+
+.cta-gold-line {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-mid), var(--gold));
+}
+
+.cta-logo {
+  height: 28px;
+  width: auto;
+  border-radius: 3px;
+  margin-bottom: 14px;
+  opacity: 0.92;
+}
+
+.cta-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.cta-message {
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--navy-dark);
+  padding: 13px 24px;
+  border-radius: 10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.3px;
+}
+.cta-btn:hover { background: var(--gold-mid); transform: translateY(-1px); }
+
+.reset-btn {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.reset-btn:hover { border-color: var(--navy); color: var(--navy); }
+
+footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 40px;
+  padding-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 24px; }
+  .wrapper { padding: 20px 12px 60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">
+    <img id="topbar-logo-img" src="" alt="Potential Quest">
+    <div class="topbar-name">Potential <span>Quest</span></div>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" id="btn-de" onclick="setLang('de')">DE</button>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <div class="hero">
+    <div class="hero-eyebrow" id="txt-eyebrow">Free Tool · Powered by AI</div>
+    <div class="hero-title" id="txt-title">Analyse Your Job Description</div>
+    <div class="hero-sub" id="txt-sub">Get an instant quality score, market difficulty rating, and actionable improvements — in seconds.</div>
+  </div>
+
+  <div class="input-card">
+    <div class="input-label" id="txt-input-label">Paste your job description</div>
+    <textarea id="jd-input" placeholder="Paste the full job description here…"></textarea>
+    <div class="gdpr-row">
+      <input type="checkbox" id="gdpr-check" onchange="toggleBtn()">
+      <div class="gdpr-text" id="txt-gdpr">
+        I agree that my submitted text will be processed by an AI system for analysis purposes. No data is stored.
+        <a href="https://potentialquest.de/privacy" target="_blank">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="error-msg" id="error-msg">Please paste a job description first.</div>
+    <button class="analyse-btn" id="analyse-btn" disabled onclick="runAnalysis()">
+      <span id="txt-btn">Analyse Now</span>
+      <span class="btn-arrow">→</span>
+    </button>
+  </div>
+
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-text" id="txt-loading">Analysing your job description…</div>
+  </div>
+
+  <div class="score-card" id="score-card">
+    <div class="score-ring-wrap">
+      <svg class="score-ring-svg" viewBox="0 0 120 120">
+        <circle class="score-ring-bg" cx="60" cy="60" r="50"/>
+        <circle class="score-ring-fill" id="score-ring" cx="60" cy="60" r="50"/>
+      </svg>
+      <div class="score-number"><span id="score-display">0</span><span class="score-pct"></span></div>
+    </div>
+    <div class="score-label-text" id="score-label-text">—</div>
+    <div class="score-explanation" id="score-explanation">—</div>
+    <button class="reveal-btn" onclick="revealAnalysis()">
+      <span id="txt-reveal">See Full Analysis</span> ↓
+    </button>
+  </div>
+
+  <div class="full-analysis" id="full-analysis">
+
+    <div class="analysis-card">
+      <div class="card-header">📋 <span id="txt-req-header">Requirements Breakdown</span></div>
+      <div class="req-section">
+        <div class="req-title must" id="txt-must">✓ Must-Have</div>
+        <div id="must-list"></div>
+      </div>
+      <div class="req-section">
+        <div class="req-title nice" id="txt-nice">★ Nice-to-Have</div>
+        <div id="nice-list"></div>
+      </div>
+    </div>
+
+    <div class="analysis-card">
+      <div class="card-header">🌍 <span id="txt-diff-header">Market Difficulty</span></div>
+      <div class="difficulty-badge" id="difficulty-badge">—</div>
+      <div class="difficulty-text" id="difficulty-text">—</div>
+    </div>
+
+    <div class="analysis-card">
+      <div class="card-header">⚡ <span id="txt-imp-header">Top 3 Improvements</span></div>
+      <div id="improvements-list"></div>
+    </div>
+
+    <div class="cta-card">
+      <div class="cta-gold-line"></div>
+      <img id="cta-logo-img" src="" alt="Potential Quest" class="cta-logo">
+      <div class="cta-eyebrow" id="txt-cta-eyebrow">Ready to hire faster?</div>
+      <div class="cta-message" id="cta-message">—</div>
+      <a id="cta-email-btn" href="mailto:info@potentialquest.de?subject=Hiring Inquiry" class="cta-btn">
+        <span id="txt-cta-btn">Get in Touch →</span>
+      </a>
+    </div>
+
+    <button class="reset-btn" id="reset-btn" onclick="resetTool()">← <span id="txt-reset">Analyse another JD</span></button>
+
+  </div>
+</div>
+
+<footer>Potential Quest · <a href="https://potentialquest.de" style="color:var(--muted)">potentialquest.de</a> · info@potentialquest.de</footer>
+
+<script>
+const BACKEND_URL = 'https://pq-backend-3thr.onrender.com';
+const CONTACT_EMAIL = 'info@potentialquest.de';
+const LOGO_B64 =  + logo_b64 + ;
+
+document.getElementById('topbar-logo-img').src = 'data:image/jpeg;base64,' + LOGO_B64;
+document.getElementById('cta-logo-img').src    = 'data:image/jpeg;base64,' + LOGO_B64;
+
+let currentLang = 'en';
+
+const STRINGS = {
+  en: {
+    eyebrow:    'Free Tool · Powered by AI',
+    title:      'Analyse Your Job Description',
+    sub:        'Get an instant quality score, market difficulty rating, and actionable improvements — in seconds.',
+    inputLabel: 'Paste your job description',
+    placeholder:'Paste the full job description here…',
+    gdpr:       'I agree that my submitted text will be processed by an AI system for analysis purposes. No data is stored.',
+    privacyLink:'Privacy Policy',
+    btn:        'Analyse Now',
+    loading:    'Analysing your job description…',
+    reveal:     'See Full Analysis',
+    reqHeader:  'Requirements Breakdown',
+    must:       '✓ Must-Have',
+    nice:       '★ Nice-to-Have',
+    diffHeader: 'Market Difficulty',
+    impHeader:  'Top 3 Improvements',
+    ctaEyebrow: 'Ready to hire faster?',
+    ctaBtn:     'Get in Touch →',
+    reset:      'Analyse another JD',
+    errorEmpty: 'Please paste a job description first.',
+    errorApi:   'Something went wrong. Please try again.',
+    diffLabels: { easy:'Easy', medium:'Medium', hard:'Hard', very_hard:'Very Hard' },
+  },
+  de: {
+    eyebrow:    'Kostenloses Tool · KI-gestützt',
+    title:      'Ihre Stellenanzeige analysieren',
+    sub:        'Erhalten Sie sofort einen Qualitätsscore, eine Markteinschätzung und konkrete Verbesserungsvorschläge.',
+    inputLabel: 'Stellenanzeige hier einfügen',
+    placeholder:'Fügen Sie die vollständige Stellenanzeige hier ein…',
+    gdpr:       'Ich stimme zu, dass mein eingegebener Text von einem KI-System zur Analyse verarbeitet wird. Es werden keine Daten gespeichert.',
+    privacyLink:'Datenschutz',
+    btn:        'Jetzt analysieren',
+    loading:    'Ihre Stellenanzeige wird analysiert…',
+    reveal:     'Vollständige Analyse anzeigen',
+    reqHeader:  'Anforderungsübersicht',
+    must:       '✓ Muss-Kriterien',
+    nice:       '★ Wünschenswert',
+    diffHeader: 'Marktschwierigkeit',
+    impHeader:  'Top 3 Verbesserungen',
+    ctaEyebrow: 'Schneller zur richtigen Besetzung?',
+    ctaBtn:     'Kontakt aufnehmen →',
+    reset:      'Weitere Anzeige analysieren',
+    errorEmpty: 'Bitte fügen Sie zuerst eine Stellenanzeige ein.',
+    errorApi:   'Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.',
+    diffLabels: { easy:'Einfach', medium:'Mittel', hard:'Schwer', very_hard:'Sehr schwer' },
+  }
+};
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+  const s = STRINGS[lang];
+  document.getElementById('txt-eyebrow').textContent     = s.eyebrow;
+  document.getElementById('txt-title').textContent       = s.title;
+  document.getElementById('txt-sub').textContent         = s.sub;
+  document.getElementById('txt-input-label').textContent = s.inputLabel;
+  document.getElementById('jd-input').placeholder        = s.placeholder;
+  document.getElementById('txt-gdpr').innerHTML          = s.gdpr + ' <a href="https://potentialquest.de/privacy" target="_blank">' + s.privacyLink + '</a>';
+  document.getElementById('txt-btn').textContent         = s.btn;
+  document.getElementById('txt-loading').textContent     = s.loading;
+  document.getElementById('txt-reveal').textContent      = s.reveal;
+  document.getElementById('txt-req-header').textContent  = s.reqHeader;
+  document.getElementById('txt-must').textContent        = s.must;
+  document.getElementById('txt-nice').textContent        = s.nice;
+  document.getElementById('txt-diff-header').textContent = s.diffHeader;
+  document.getElementById('txt-imp-header').textContent  = s.impHeader;
+  document.getElementById('txt-cta-eyebrow').textContent = s.ctaEyebrow;
+  document.getElementById('txt-cta-btn').textContent     = s.ctaBtn;
+  document.getElementById('txt-reset').textContent       = s.reset;
+  document.documentElement.lang = lang;
+}
+
+function toggleBtn() {
+  document.getElementById('analyse-btn').disabled = !document.getElementById('gdpr-check').checked;
+}
+
+async function runAnalysis() {
+  const jd  = document.getElementById('jd-input').value.trim();
+  const s   = STRINGS[currentLang];
+  const err = document.getElementById('error-msg');
+
+  if (!jd) { err.textContent = s.errorEmpty; err.classList.add('show'); return; }
+  err.classList.remove('show');
+
+  document.getElementById('analyse-btn').disabled = true;
+  document.getElementById('loader').classList.add('show');
+  document.getElementById('score-card').classList.remove('show');
+  document.getElementById('full-analysis').classList.remove('show');
+
+  try {
+    const res = await fetch(BACKEND_URL + '/api/jd-analyser', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jd_text: jd, language: currentLang })
+    });
+
+    if (!res.ok) throw new Error('Backend error');
+    const result = await res.json();
+    renderResults(result);
+
+  } catch(e) {
+    err.textContent = s.errorApi;
+    err.classList.add('show');
+  } finally {
+    document.getElementById('loader').classList.remove('show');
+    document.getElementById('analyse-btn').disabled = false;
+  }
+}
+
+function renderResults(r) {
+  const score = Math.min(100, Math.max(0, r.score || 0));
+  const ring  = document.getElementById('score-ring');
+  const scoreEl = document.getElementById('score-display');
+
+  let colour = '#9a1a1a';
+  if (score >= 80) colour = '#1a7a4a';
+  else if (score >= 60) colour = '#c9a800';
+  ring.style.stroke = colour;
+
+  const offset = 314 - (score / 100) * 314;
+  setTimeout(() => { ring.style.strokeDashoffset = offset; }, 50);
+
+  let count = 0;
+  const step = Math.ceil(score / 60);
+  const counter = setInterval(() => {
+    count = Math.min(count + step, score);
+    scoreEl.textContent = count;
+    if (count >= score) clearInterval(counter);
+  }, 20);
+
+  document.getElementById('score-label-text').textContent  = r.score_label || '';
+  document.getElementById('score-explanation').textContent = r.score_explanation || '';
+  document.getElementById('score-card').classList.add('show');
+  document.getElementById('score-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  window._analysisResult = r;
+}
+
+function revealAnalysis() {
+  const r = window._analysisResult;
+  const s = STRINGS[currentLang];
+
+  const mustList = document.getElementById('must-list');
+  mustList.innerHTML = '';
+  (r.must_haves || []).forEach(item => {
+    mustList.innerHTML += '<div class="req-item"><div class="req-dot must"></div><div>' + item + '</div></div>';
+  });
+
+  const niceList = document.getElementById('nice-list');
+  niceList.innerHTML = '';
+  (r.nice_to_haves || []).forEach(item => {
+    niceList.innerHTML += '<div class="req-item"><div class="req-dot nice"></div><div>' + item + '</div></div>';
+  });
+
+  const diff = (r.difficulty || 'medium').replace('_', '-');
+  const diffBadge = document.getElementById('difficulty-badge');
+  diffBadge.className = 'difficulty-badge ' + diff;
+  diffBadge.textContent = s.diffLabels[r.difficulty] || r.difficulty;
+  document.getElementById('difficulty-text').textContent = r.difficulty_explanation || '';
+
+  const impList = document.getElementById('improvements-list');
+  impList.innerHTML = '';
+  (r.improvements || []).forEach((imp, i) => {
+    impList.innerHTML += '<div class="improvement-item"><div class="improvement-num">' + (i+1) + '</div><div>' + imp + '</div></div>';
+  });
+
+  document.getElementById('cta-message').textContent = r.cta_message || '';
+
+  const subj = currentLang === 'de' ? 'Anfrage – Potential Quest' : 'Hiring Inquiry – Potential Quest';
+  document.getElementById('cta-email-btn').href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subj);
+  document.getElementById('txt-cta-btn').textContent = s.ctaBtn;
+
+  document.getElementById('full-analysis').classList.add('show');
+  document.getElementById('full-analysis').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetTool() {
+  document.getElementById('jd-input').value = '';
+  document.getElementById('gdpr-check').checked = false;
+  document.getElementById('analyse-btn').disabled = true;
+  document.getElementById('score-card').classList.remove('show');
+  document.getElementById('full-analysis').classList.remove('show');
+  document.getElementById('score-ring').style.strokeDashoffset = '314';
+  document.getElementById('score-display').textContent = '0';
+  window._analysisResult = null;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
